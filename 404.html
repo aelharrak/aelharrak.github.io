@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable — Amine El Harrak</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B0D11">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F8FA">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url("/assets/fonts/schibsted-grotesk-latin.woff2") format("woff2")}
+:root{--bg:#0B0D11;--line:#2F3542;--fg:#EDEFF3;--fg2:#A3AAB8;--accent:#F5A524;--inv-bg:#EDEFF3;--inv-fg:#0B0D11;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#F7F8FA;--line:#D2D7DF;--fg:#0E1116;--fg2:#4A5160;--accent:#A35F00;--inv-bg:#0E1116;--inv-fg:#fff;color-scheme:light}}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:400 17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:560px}
+::selection{background:var(--accent);color:var(--inv-fg)}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.04em;font-weight:700}
+p{color:var(--fg2);margin:20px 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+a{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;font-size:15px}
+a.primary{background:var(--inv-bg);color:var(--inv-fg);border-color:var(--inv-bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Cette page n'existe pas.</h1>
+  <p>Le lien est peut-être ancien ou mal recopié. Le portfolio, les projets et le parcours sont sur la page d'accueil.</p>
+  <div class="btns">
+    <a class="primary" href="/">Revenir à l'accueil</a>
+    <a href="/#parcours">Voir le parcours</a>
+  </div>
+</main>
+</body>
+</html>

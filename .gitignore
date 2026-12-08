@@ -1,0 +1,20 @@
+# Local-only files: kept on disk, never published to GitHub Pages
+
+# Editor
+.idea/
+
+# Design tool cache
+.impeccable/hook.cache.json
+
+# Source videos (the site uses the compressed copies in assets/hero/)
+*.mp4
+!assets/hero/hero-loop.mp4
+!assets/hero/contact-loop.mp4
+
+# Draft and duplicate pages
+* (Copie*).html
+* copy.html
+
+# Hero images no longer used by any page
+assets/hero/engineer-sculpture*.webp
+assets/hero/sculpture-reseau*.webp
