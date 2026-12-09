@@ -73,6 +73,10 @@ body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);-webkit-
 :root[data-theme="light"] ::selection{color:#fff}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+/* keep a focused control clear of the sticky nav when tabbing back up (WCAG 2.4.11) */
+:where(a,button,summary,[tabindex]){scroll-margin-top:80px}
+/* long words in section titles wrap instead of overflowing on narrow screens with wider text spacing (WCAG 1.4.12) */
+h2{overflow-wrap:anywhere}
 .icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 @media (max-width:640px){.wrap{padding:0 16px}}
