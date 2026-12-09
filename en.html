@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amine El Harrak — Full Stack Engineer &amp; Solutions Architect</title>
+<title>Amine El Harrak — Tech Lead &middot; Full Stack Solutions Architect</title>
 <meta name="description" content="Amine El Harrak, full stack Tech Lead with 16 years of experience: Next.js, Angular, Spring Boot, NestJS, Drupal, SAP Commerce and AI. Creator of OrbiSys and TermiX.">
 <meta name="theme-color" content="#0E0E0E">
 <meta name="color-scheme" content="light dark">
@@ -16,7 +16,7 @@
 
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Amine El Harrak — Full Stack Engineer &amp; Solutions Architect">
+<meta property="og:title" content="Amine El Harrak — Tech Lead &middot; Full Stack Solutions Architect">
 <meta property="og:description" content="Amine El Harrak, full stack Tech Lead with 16 years of experience: Next.js, Angular, Spring Boot, NestJS, Drupal, SAP Commerce and AI. Creator of OrbiSys and TermiX.">
 <meta property="og:url" content="https://aelharrak.github.io/en.html">
 <meta property="og:image" content="https://aelharrak.github.io/og.png">
@@ -418,20 +418,19 @@ h1 .kicker::before{content:"";width:6px;height:6px;flex:none;background:var(--ct
 .btn.primary{background:var(--cta);color:var(--cta-fg);border-color:var(--cta)}
 .btn.primary:hover{opacity:1;filter:brightness(1.07);border-color:var(--cta)}
 .alt{font:400 12px var(--mono);letter-spacing:.02em}
-.intro{display:grid;gap:10px;max-width:60ch;margin:-14px 0 32px;font-size:14.5px;line-height:1.6;color:var(--fg2)}
+.intro{display:grid;gap:12px;max-width:56ch;margin:-14px 0 32px;font-size:16px;line-height:1.65;color:var(--fg2)}
 .intro strong{color:var(--fg);font-weight:500}
 .hero{--hero-bg:#0C1115;background:var(--hero-bg);color:var(--fg)} /* matches the image backdrop */
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--hero-bg) 0,color-mix(in srgb,var(--hero-bg) 70%,transparent) 38%,transparent 62%)}
 .hero-img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right center}
 @media (min-width:901px){ /* smaller framed sculpture, right side, edges faded into the hero */
-  .hero-img{inset:auto max(0px,calc((100vw - 1120px)/2 - 140px)) auto auto;top:43%;width:min(52vw,920px);height:auto;aspect-ratio:1248/704;transform:translateY(-50%);
+  .hero-img{inset:auto max(0px,calc((100vw - 1120px)/2 - 220px)) auto auto;top:43%;width:min(52vw,920px);height:auto;aspect-ratio:1248/704;transform:translateY(-50%);
     -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent)}
 }
 @media (min-width:901px) and (max-width:1199px){.hero-img{width:46vw;transform:translate(14%,-50%)}}
 @media (max-width:900px){
   .hero::before{display:none}
-  .hero-img{position:static;display:block;width:calc(100% + 48px);max-width:none;height:280px;margin:40px -24px 0;object-position:80% center}
-  @media (max-width:640px){.hero-img{width:calc(100% + 32px);margin-inline:-16px}}
+  .hero-img{display:none} /* decorative only: skip it on small screens */
 }
 .facts{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:64px;border:0;max-width:600px}
 @media (max-width:900px){.facts{margin-top:40px}}
@@ -451,9 +450,9 @@ h1 .kicker::before{content:"";width:6px;height:6px;flex:none;background:var(--ct
 @media (min-width:901px) and (max-height:1100px){
   .hero{padding-top:48px}
   h1{font-size:clamp(52px,min(8vw,10svh),116px)}
-  .intro{margin:-6px 0 24px;font-size:14px}
+  .intro{margin:-6px 0 20px}
   h1 .kicker{margin-bottom:20px}
-  .lead{margin:22px 0 26px}
+  .lead{margin:18px 0 22px}
   .alt{margin-top:10px}
   .facts{margin-top:36px}
   .hero .facts{margin-bottom:32px}
@@ -576,6 +575,19 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
 }
 @media (prefers-reduced-motion:reduce){.mnav,.mnav li{transition:none}}
 
+/* phones: tighter vertical rhythm, full-width hero buttons */
+@media (max-width:640px){
+  .hero{padding-top:40px}
+  section{padding-top:80px}
+  .head{margin-bottom:32px}
+  .hero .btns{flex-direction:column}
+  .hero .btns .btn{justify-content:center}
+  .alt{margin-bottom:28px}
+  /* clients band stays at the bottom of the first screen, then scrolls away with the hero */
+  .hero{overflow:clip}
+  .clients{position:sticky;bottom:0;z-index:2;margin-inline:-16px;padding-inline:16px;background:var(--hero-bg);border-top:1px solid var(--line)}
+}
+
 @media print{
   :root,#profil{--bg:#FFF;--elev:#FFF;--elev2:#F2F2F2;--line:#DDD;--line2:#C4C4C4;--fg:#0A0A0A;--fg2:#3E3E3E;--fg3:#5E5E5E;--accent:#2E7D32;--cta:#2E7D32}
   #profil{margin-top:40px;padding-block:40px 0}
@@ -598,6 +610,15 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   .links .navcta:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
   .iconbtn:hover,.links .lang:hover{background:var(--elev2);color:var(--fg)}
 }
+/* pause control for the looping videos and the clients marquee (WCAG 2.2.2) */
+.motion-toggle{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 10px;border:0;background:none;color:var(--fg3);font:400 12px var(--mono);letter-spacing:.06em;cursor:pointer;transition:color .2s}
+.motion-toggle:hover{color:var(--fg)}
+.motion-toggle::before{content:"";box-sizing:border-box;width:8px;height:10px;border-inline:3px solid currentColor}
+.motion-paused .motion-toggle::before{width:0;height:0;border:0;border-left:8px solid currentColor;border-block:5px solid transparent}
+.motion-paused .track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+/* phones: keep a focused control clear of the sticky clients band */
+@media (max-width:640px){html{scroll-padding-bottom:160px}}
 /* motion: hero entrance, then scroll-linked reveals + parallax. Static when unsupported or reduced motion */
 @media (prefers-reduced-motion:no-preference){
   @keyframes up{from{opacity:0;translate:0 28px}}
@@ -694,12 +715,12 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   <div class="wrap">
     <div class="hero-grid">
   <div class="hero-copy">
-    <h1><span class="kicker">Full Stack Engineer &amp; Solutions Architect</span><em>Amine</em><br> El Harrak<i class="dot">.</i></h1>
-    <p class="lead"><strong>Tech Lead at Eldosoft since 2021</strong>, I work on the design, architecture and development of business applications, leading technical choices and delivering robust, high-performance and scalable solutions.</p>
+    <h1><span class="kicker">Tech Lead &middot; Full Stack Solutions Architect</span><em>Amine</em><br> El Harrak<i class="dot">.</i></h1>
+    <p class="lead">With <strong>16 years of experience</strong>, I am <strong>Tech Lead at Eldosoft since 2021</strong>. I design the architecture and lead the development of business applications, from technical choices through to production, with a clear goal: robust, high-performing and scalable solutions.</p>
     <div class="intro">
-      <p>My expertise spans several technology ecosystems: <strong>Next.js, Angular, Spring Boot, NestJS and Drupal</strong>, with an approach that combines architectural vision, technical rigor and pragmatism.</p>
-      <p>Previously at <strong>SQLI</strong>, I helped design and evolve B2B and B2C e-commerce platforms for international groups such as Chanel, Nespresso, Airbus and ArcelorMittal, often in environments with high functional and technical demands.</p>
-      <p>Alongside my professional work, I explore systems programming and build native Linux tools in <strong>Rust</strong>, with a particular interest in performance, optimization and software design.</p>
+      <p>Day to day, I work with <strong>Next.js, Angular, Spring Boot, NestJS and Drupal</strong>, combining architectural vision with pragmatism.</p>
+      <p>Previously at <strong>SQLI</strong>, I designed and evolved B2B and B2C e-commerce platforms for international groups (Chanel, Nespresso, Airbus, ArcelorMittal), in highly demanding environments.</p>
+      <p>Alongside this, I explore systems programming by building native Linux tools in <strong>Rust</strong>, out of a love for performance and well-crafted software.</p>
     </div>
     <div class="btns">
       <a class="btn primary" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>Contact me on LinkedIn</a>
@@ -707,13 +728,8 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
     </div>
     <p class="alt">or by email: <a href="mailto:amine.elharrak@gmail.com">amine.elharrak@gmail.com</a></p>
   </div>
-  <video class="hero-img" autoplay muted loop playsinline preload="auto" poster="assets/hero/hero-loop-poster.webp" width="1248" height="704" aria-hidden="true"><source src="assets/hero/hero-loop.webm" type="video/webm"><source src="assets/hero/hero-loop.mp4" type="video/mp4"></video>
+  <video class="hero-img" muted loop playsinline preload="none" poster="assets/hero/hero-loop-poster.webp" width="1248" height="704" aria-hidden="true"><source src="assets/hero/hero-loop.webm" type="video/webm"><source src="assets/hero/hero-loop.mp4" type="video/mp4"></video>
 </div>
-    <dl class="facts">
-      <div><dt>Experience</dt><dd><span class="count" data-to="16">16</span> years</dd></div>
-      <div><dt>Current role</dt><dd>Tech Lead&nbsp;· Eldosoft</dd></div>
-      <div><dt>Core stack</dt><dd>Next.js&nbsp;· Angular&nbsp;· Spring Boot&nbsp;· NestJS&nbsp;· Drupal</dd></div>
-    </dl>
     <div class="clients">
       <p>Clients</p>
       <div class="marquee">
@@ -722,6 +738,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
           <ul aria-hidden="true"><li class="caps">CHANEL</li><li>Nespresso</li><li>Airbus</li><li>ArcelorMittal</li><li>Groupe VYV</li><li>MGEN</li><li>Groupe SEB</li><li>Viking</li><li>Orange</li><li>VOO</li></ul>
         </div>
       </div>
+      <button class="motion-toggle" type="button">Pause animations</button>
     </div>
   </div>
 </header>
@@ -922,7 +939,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
 
 <section id="contact" class="wrap">
   <div class="cta">
-    <video class="cta-video" autoplay muted loop playsinline preload="none" poster="assets/hero/contact-loop-poster.webp" width="520" height="524" aria-hidden="true"><source src="assets/hero/contact-loop.mp4" type="video/mp4"></video>
+    <video class="cta-video" muted loop playsinline preload="none" poster="assets/hero/contact-loop-poster.webp" width="520" height="524" aria-hidden="true"><source src="assets/hero/contact-loop.mp4" type="video/mp4"></video>
     <h2>A project, an engagement, a role?</h2>
     <p>You can reach me on LinkedIn or by email. The code for OrbiSys and TermiX is on GitHub, and my tech watch is on LinkedIn.</p>
     <address class="btns">
@@ -940,10 +957,21 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
 document.getElementById('y').textContent = new Date().getFullYear();
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// hero video: no motion for people who asked for less
-const heroVideo = document.querySelector('video.hero-img');
-if (calm && heroVideo) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
-if (calm) document.querySelectorAll('video.cta-video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+// videos: nothing downloads until a video actually plays (hero on wide screens, contact when on screen); one control pauses all motion
+const heroVideo = document.querySelector('video.hero-img'), ctaVideo = document.querySelector('video.cta-video');
+const motionBtn = document.querySelector('.motion-toggle'), wide = matchMedia('(min-width:901px)');
+let motionOff = calm, ctaOnScreen = false;
+const run = (v, on) => { if (!v) return; if (on) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); };
+const syncMotion = () => {
+  root.classList.toggle('motion-paused', motionOff);
+  if (motionBtn) { motionBtn.lastChild.textContent = motionOff ? 'Resume animations' : 'Pause animations'; }
+  run(heroVideo, !motionOff && wide.matches);
+  run(ctaVideo, !motionOff && ctaOnScreen);
+};
+if (ctaVideo && 'IntersectionObserver' in window) new IntersectionObserver(es => { ctaOnScreen = es[0].isIntersecting; syncMotion(); }).observe(ctaVideo);
+wide.addEventListener('change', syncMotion);
+motionBtn?.addEventListener('click', () => { motionOff = !motionOff; syncMotion(); });
+syncMotion();
 const themeBtn = document.getElementById('theme');
 const sysLight = matchMedia('(prefers-color-scheme: light)');
 // rendered scheme = stored override if any, else the system preference

@@ -610,6 +610,15 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   .links .navcta:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
   .iconbtn:hover,.links .lang:hover{background:var(--elev2);color:var(--fg)}
 }
+/* pause control for the looping videos and the clients marquee (WCAG 2.2.2) */
+.motion-toggle{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 10px;border:0;background:none;color:var(--fg3);font:400 12px var(--mono);letter-spacing:.06em;cursor:pointer;transition:color .2s}
+.motion-toggle:hover{color:var(--fg)}
+.motion-toggle::before{content:"";box-sizing:border-box;width:8px;height:10px;border-inline:3px solid currentColor}
+.motion-paused .motion-toggle::before{width:0;height:0;border:0;border-left:8px solid currentColor;border-block:5px solid transparent}
+.motion-paused .track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+/* phones: keep a focused control clear of the sticky clients band */
+@media (max-width:640px){html{scroll-padding-bottom:160px}}
 /* motion: hero entrance, then scroll-linked reveals + parallax. Static when unsupported or reduced motion */
 @media (prefers-reduced-motion:no-preference){
   @keyframes up{from{opacity:0;translate:0 28px}}
@@ -719,7 +728,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
     </div>
     <p class="alt">ou par email : <a href="mailto:amine.elharrak@gmail.com">amine.elharrak@gmail.com</a></p>
   </div>
-  <video class="hero-img" autoplay muted loop playsinline preload="auto" poster="assets/hero/hero-loop-poster.webp" width="1248" height="704" aria-hidden="true"><source src="assets/hero/hero-loop.webm" type="video/webm"><source src="assets/hero/hero-loop.mp4" type="video/mp4"></video>
+  <video class="hero-img" muted loop playsinline preload="none" poster="assets/hero/hero-loop-poster.webp" width="1248" height="704" aria-hidden="true"><source src="assets/hero/hero-loop.webm" type="video/webm"><source src="assets/hero/hero-loop.mp4" type="video/mp4"></video>
 </div>
     <div class="clients">
       <p>Clients accompagnés</p>
@@ -729,6 +738,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
           <ul aria-hidden="true"><li class="caps">CHANEL</li><li>Nespresso</li><li>Airbus</li><li>ArcelorMittal</li><li>Groupe VYV</li><li>MGEN</li><li>Groupe SEB</li><li>Viking</li><li>Orange</li><li>VOO</li></ul>
         </div>
       </div>
+      <button class="motion-toggle" type="button">Mettre en pause les animations</button>
     </div>
   </div>
 </header>
@@ -929,7 +939,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
 
 <section id="contact" class="wrap">
   <div class="cta">
-    <video class="cta-video" autoplay muted loop playsinline preload="none" poster="assets/hero/contact-loop-poster.webp" width="520" height="524" aria-hidden="true"><source src="assets/hero/contact-loop.mp4" type="video/mp4"></video>
+    <video class="cta-video" muted loop playsinline preload="none" poster="assets/hero/contact-loop-poster.webp" width="520" height="524" aria-hidden="true"><source src="assets/hero/contact-loop.mp4" type="video/mp4"></video>
     <h2>Un projet, une mission, un poste ?</h2>
     <p>Je suis joignable sur LinkedIn ou par email. Le code d'OrbiSys et de TermiX est sur GitHub, et ma veille sur LinkedIn.</p>
     <address class="btns">
@@ -947,11 +957,21 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
 document.getElementById('y').textContent = new Date().getFullYear();
 const root = document.documentElement;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-// hero video: no motion for people who asked for less
-const heroVideo = document.querySelector('video.hero-img');
-// shortcut: the video may start buffering before this runs on mobile; move it to a <picture>/JS-injected source if data use matters
-if (heroVideo && (calm || matchMedia('(max-width:900px)').matches)) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); }
-if (calm) document.querySelectorAll('video.cta-video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+// videos: nothing downloads until a video actually plays (hero on wide screens, contact when on screen); one control pauses all motion
+const heroVideo = document.querySelector('video.hero-img'), ctaVideo = document.querySelector('video.cta-video');
+const motionBtn = document.querySelector('.motion-toggle'), wide = matchMedia('(min-width:901px)');
+let motionOff = calm, ctaOnScreen = false;
+const run = (v, on) => { if (!v) return; if (on) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); };
+const syncMotion = () => {
+  root.classList.toggle('motion-paused', motionOff);
+  if (motionBtn) { motionBtn.lastChild.textContent = motionOff ? 'Reprendre les animations' : 'Mettre en pause les animations'; }
+  run(heroVideo, !motionOff && wide.matches);
+  run(ctaVideo, !motionOff && ctaOnScreen);
+};
+if (ctaVideo && 'IntersectionObserver' in window) new IntersectionObserver(es => { ctaOnScreen = es[0].isIntersecting; syncMotion(); }).observe(ctaVideo);
+wide.addEventListener('change', syncMotion);
+motionBtn?.addEventListener('click', () => { motionOff = !motionOff; syncMotion(); });
+syncMotion();
 const themeBtn = document.getElementById('theme');
 const sysLight = matchMedia('(prefers-color-scheme: light)');
 // rendered scheme = stored override if any, else the system preference
