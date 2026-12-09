@@ -410,8 +410,8 @@ h1,h2,h3,.brand,.tagline,.about p:first-child{font-family:var(--display)}
 .hero{padding-top:96px}
 .hero-copy{max-width:640px}
 h1{font-size:clamp(60px,9.4vw,116px);line-height:.95;letter-spacing:-.035em;font-weight:600;max-width:none}
-h1 .kicker{display:flex;align-items:center;gap:10px;margin-bottom:28px;font:400 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg2)}
-h1 .kicker::before{content:"";width:6px;height:6px;flex:none;background:var(--cta)}
+.hero .kicker{display:flex;align-items:center;gap:10px;margin-bottom:28px;font:400 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg2)}
+.hero .kicker::before{content:"";width:6px;height:6px;flex:none;background:var(--cta)}
 .lead{margin:32px 0 36px;font-size:17px;max-width:54ch}
 .btn{height:46px;padding:0 20px;font:500 14px var(--sans);background:transparent}
 .btn:hover{transform:none;border-color:var(--fg)}
@@ -451,7 +451,7 @@ h1 .kicker::before{content:"";width:6px;height:6px;flex:none;background:var(--ct
   .hero{padding-top:48px}
   h1{font-size:clamp(52px,min(8vw,10svh),116px)}
   .intro{margin:-6px 0 20px}
-  h1 .kicker{margin-bottom:20px}
+  .hero .kicker{margin-bottom:20px}
   .lead{margin:18px 0 22px}
   .alt{margin-top:10px}
   .facts{margin-top:36px}
@@ -498,6 +498,7 @@ h2{font-size:clamp(38px,5.4vw,64px);line-height:1;letter-spacing:-.03em;font-wei
 .core b{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.01em}
 .core span{font-size:13px}
 .core li:last-child b{color:var(--accent)}
+.core li:last-child span{color:var(--fg2)}
 .ledger{counter-reset:led}
 .ledger div{counter-increment:led}
 .ledger dt{font:400 12px/1.8 var(--mono);color:var(--fg2)}
@@ -577,12 +578,18 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
 
 /* phones: tighter vertical rhythm, full-width hero buttons */
 @media (max-width:640px){
-  .hero{padding-top:40px}
+  .hero{padding-top:32px}
   section{padding-top:80px}
   .head{margin-bottom:32px}
   .hero .btns{flex-direction:column}
   .hero .btns .btn{justify-content:center}
   .alt{margin-bottom:28px}
+  /* action first: buttons right after the lead, the 3 intro paragraphs follow */
+  .hero-copy{display:flex;flex-direction:column}
+  .hero-copy .intro{order:1;margin:0 0 28px}
+  .hero .kicker{margin-bottom:20px}
+  .lead{margin:24px 0}
+  .clients{gap:12px;padding-top:14px}
   /* clients band stays at the bottom of the first screen, then scrolls away with the hero */
   .hero{overflow:clip}
   .clients{position:sticky;bottom:0;z-index:2;margin-inline:-16px;padding-inline:16px;background:var(--hero-bg);border-top:1px solid var(--line)}
@@ -625,7 +632,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   @keyframes hero-in{from{opacity:0;scale:1.06}}
   @keyframes sink{to{translate:0 18vh;opacity:.35}}
   @keyframes drift{from{translate:0 56px}to{translate:0 -56px}}
-  .hero h1,.hero .lead,.hero .intro>p,.hero .btns,.hero .alt,.hero .facts,.hero .clients{animation:up .9s var(--ease) both}
+  .hero .kicker,.hero h1,.hero .lead,.hero .intro>p,.hero .btns,.hero .alt,.hero .facts,.hero .clients{animation:up .9s var(--ease) both}
   .hero h1{animation-delay:.05s}.hero .lead{animation-delay:.2s}
   .hero .intro>p:nth-child(1){animation-delay:.3s}.hero .intro>p:nth-child(2){animation-delay:.38s}.hero .intro>p:nth-child(3){animation-delay:.46s}
   .hero .btns{animation-delay:.56s}.hero .alt{animation-delay:.62s}.hero .facts{animation-delay:.68s}.hero .clients{animation-delay:.8s}
@@ -715,7 +722,8 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   <div class="wrap">
     <div class="hero-grid">
   <div class="hero-copy">
-    <h1><span class="kicker">Tech Lead &middot; Architecte solutions full stack</span><em>Amine</em><br> El Harrak<i class="dot">.</i></h1>
+    <p class="kicker">Tech Lead &middot; Architecte solutions full stack</p>
+    <h1><em>Amine</em><br> El Harrak<i class="dot">.</i></h1>
     <p class="lead">Fort de <strong>16 ans d'expérience</strong>, je suis <strong>Tech Lead chez Eldosoft depuis 2021</strong>. Je conçois l'architecture et pilote le développement d'applications métier, des choix techniques jusqu'à la mise en production, avec un cap clair : des solutions robustes, performantes et évolutives.</p>
     <div class="intro">
       <p>Au quotidien, j'interviens sur <strong>Next.js, Angular, Spring Boot, NestJS et Drupal</strong>, en conjuguant vision d'architecture et pragmatisme.</p>
