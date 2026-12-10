@@ -74,6 +74,8 @@ body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);-webkit-
 :root[data-theme="light"] ::selection{color:#fff}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+/* text for screen readers only */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 /* keep a focused control clear of the sticky nav when tabbing back up (WCAG 2.4.11) */
 :where(a,button,summary,[tabindex]){scroll-margin-top:80px}
 /* long words in section titles wrap instead of overflowing on narrow screens with wider text spacing (WCAG 1.4.12) */
@@ -729,8 +731,8 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
     <div class="mnav-foot">
       <a class="btn primary" href="#contact">Parlons ensemble<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <div class="mnav-social">
-        <a class="btn" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
-        <a class="btn" href="https://github.com/aelharrak" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn<span class="sr-only"> (nouvel onglet)</span></a>
+        <a class="btn" href="https://github.com/aelharrak" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gh"/></svg>GitHub<span class="sr-only"> (nouvel onglet)</span></a>
       </div>
       <p class="alt">ou par email : <a href="mailto:amine.elharrak@gmail.com">amine.elharrak@gmail.com</a></p>
     </div>
@@ -752,7 +754,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
       <p>En parallèle, j'explore la programmation système en développant des outils natifs en <strong>Rust</strong> pour Linux, par goût de la performance et du logiciel bien conçu.</p>
     </div>
     <div class="btns">
-      <a class="btn primary" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>Me contacter sur LinkedIn</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>Me contacter sur LinkedIn<span class="sr-only"> (nouvel onglet)</span></a>
       <a class="btn" href="#projets">Voir les projets<svg class="icon"><use href="#i-down"/></svg></a>
     </div>
     <p class="alt">ou par email : <a href="mailto:amine.elharrak@gmail.com">amine.elharrak@gmail.com</a></p>
@@ -790,7 +792,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
           <li><b>Sûr par conception</b> : aucun shell, Polkit, <span class="count" data-to="347">347</span> tests automatisés</li>
         </ul>
         <ul class="stack"><li>Rust</li><li>Wayland / X11</li><li>Polkit</li><li>deb · rpm · AUR · apk</li></ul>
-        <a class="btn" href="https://aelharrak.github.io/orbisys/" target="_blank" rel="noopener">Découvrir OrbiSys<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="https://aelharrak.github.io/orbisys/" target="_blank" rel="noopener">Découvrir OrbiSys<svg class="icon"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a>
       </div>
       <div class="stage">
         <img class="shot" loading="lazy" decoding="async" src="assets/shots/orbisys-dashboard.webp" srcset="assets/shots/orbisys-dashboard-640.webp 640w, assets/shots/orbisys-dashboard.webp 1180w" sizes="(max-width:900px) 92vw, 600px" width="1180" height="821" alt="Tableau de bord d'OrbiSys : utilisation du processeur, de la mémoire, du disque et du réseau, avec la liste des processus les plus actifs">
@@ -808,7 +810,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
           <li><b>~55 Mo</b> au repos, première fenêtre en moins de 100 ms</li>
         </ul>
         <ul class="stack"><li>Rust</li><li>GTK 4</li><li>VTE</li><li>D-Bus</li><li>Flatpak</li></ul>
-        <a class="btn" href="https://aelharrak.github.io/termix/" target="_blank" rel="noopener">Découvrir TermiX<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="https://aelharrak.github.io/termix/" target="_blank" rel="noopener">Découvrir TermiX<svg class="icon"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a>
       </div>
       <div class="stage">
         <img class="shot" loading="lazy" decoding="async" src="assets/shots/termix-split.webp" srcset="assets/shots/termix-split-640.webp 640w, assets/shots/termix-split.webp 1000w" sizes="(max-width:900px) 92vw, 600px" width="1000" height="680" alt="TermiX avec trois panneaux divisés : un Cargo.toml, un diff Git et la liste des fichiers source Rust">
@@ -956,14 +958,14 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
       <p>Les derniers sujets de ma veille technique, publiée sur LinkedIn.</p>
     </div>
     <ul class="posts">
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">API</span><h3>Les 4 piliers d'une API moderne</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Java</span><h3>JDK 25 : une révolution pour les développeurs Java</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Spring</span><h3>Spring Boot 4.0 : ce qui change vraiment</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">CSS</span><h3>L'évolution du CSS : la fonction if()</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">IA</span><h3>Les agents IA : révolutionner le monde professionnel en 2026</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Tests</span><h3>Vitest : un framework de test rapide et puissant</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">API</span><h3>Les 4 piliers d'une API moderne</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Java</span><h3>JDK 25 : une révolution pour les développeurs Java</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Spring</span><h3>Spring Boot 4.0 : ce qui change vraiment</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">CSS</span><h3>L'évolution du CSS : la fonction if()</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">IA</span><h3>Les agents IA : révolutionner le monde professionnel en 2026</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Tests</span><h3>Vitest : un framework de test rapide et puissant</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a></li>
     </ul>
-    <a class="btn more" href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener">Voir ma veille sur LinkedIn<svg class="icon"><use href="#i-arrow"/></svg></a>
+    <a class="btn more" href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener">Voir ma veille sur LinkedIn<svg class="icon"><use href="#i-arrow"/></svg><span class="sr-only"> (nouvel onglet)</span></a>
   </div>
 </section>
 
@@ -988,9 +990,9 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
     <h2>Un projet, une mission, un poste ?</h2>
     <p>Je suis joignable sur LinkedIn ou par email. Le code d'OrbiSys et de TermiX est sur GitHub, et ma veille sur LinkedIn.</p>
     <address class="btns">
-      <a class="btn primary" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>LinkedIn</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>LinkedIn<span class="sr-only"> (nouvel onglet)</span></a>
       <a class="btn" href="mailto:amine.elharrak@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>amine.elharrak@gmail.com</a>
-      <a class="btn" href="https://github.com/aelharrak" target="_blank" rel="noopener"><svg class="icon"><use href="#i-gh"/></svg>GitHub</a>
+      <a class="btn" href="https://github.com/aelharrak" target="_blank" rel="noopener"><svg class="icon"><use href="#i-gh"/></svg>GitHub<span class="sr-only"> (nouvel onglet)</span></a>
     </address>
   </div>
 </section>
