@@ -16,6 +16,7 @@
 
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
 <meta property="og:title" content="Amine El Harrak — Tech Lead &middot; Full Stack Solutions Architect">
 <meta property="og:description" content="Amine El Harrak, full stack Tech Lead with 16 years of experience: Next.js, Angular, Spring Boot, NestJS, Drupal, SAP Commerce and AI. Creator of OrbiSys and TermiX.">
 <meta property="og:url" content="https://aelharrak.github.io/en.html">
@@ -269,16 +270,25 @@ h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.035em;font
 .more-missions summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
 .more-missions[open] summary::after{transform:translateY(1px) rotate(225deg)}
 .more-missions summary:hover{border-color:var(--fg3)}
-.more-missions::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
-.more-missions:not([open])::details-content{block-size:0}
+.more-missions::details-content,.fold::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.more-missions:not([open])::details-content,.fold:not([open])::details-content{block-size:0}
 @media (prefers-reduced-motion:no-preference){
-  .more-missions::details-content{transition:block-size .3s var(--ease),content-visibility,display;transition-behavior:allow-discrete}
+  .more-missions::details-content,.fold::details-content{transition:block-size .3s var(--ease),content-visibility,display;transition-behavior:allow-discrete}
 }
 .minor{list-style:none;padding:0;margin-top:12px;border-top:1px solid var(--line)}
 .minor li{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--fg2)}
 .minor b{color:var(--fg);font-weight:500}
 @media (max-width:600px){.minor li{grid-template-columns:1fr;gap:2px}}
 .missions .num{color:var(--fg3);font-size:12px}
+/* parcours on phones: one line per mission, details on demand; open (and not foldable) on wider screens */
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary>h4{margin:0}
+.fold>summary::after{content:"";flex:none;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ease);color:var(--fg3)}
+.fold[open]>summary::after{transform:translateY(1px) rotate(225deg)}
+.fold-more>summary>.sub{margin:24px 0 4px}
+@media (min-width:641px){.fold>summary{cursor:auto}.fold>summary::after{display:none}}
+@media (max-width:640px){.fold>summary{cursor:pointer;min-height:24px}.missions .fold>summary{margin:-16px -18px;padding:16px 18px}.missions .fold[open]>summary{margin-bottom:0;padding-bottom:4px}}
 
 /* education */
 .edu{margin-top:72px}
@@ -857,9 +867,9 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
         <div>
           <h3>Tech Lead / Full Stack Developer</h3>
           <ul class="missions">
-            <li><h4>Suite Arch'Assist <small>Archadia</small></h4><p>Technical architecture and the ArchPilot and ArchStudio modules, Keycloak authentication, a business AI assistant with RAG over Kafka data, team leadership. Headless architecture with Spring Boot microservices and a Next.js front end split into micro-frontends.</p><span class="num">NestJS · Next.js · Vue.js · Spring Boot · Django · Kafka · RAG · Ollama · AWS</span></li>
-            <li><h4>PCDS <small>Groupe VYV / MGEN</small></h4><p>HR application for senior executives, from design to deployment on the group's internal technical platforms. Spring Boot microservices, Angular micro-frontends, headless architecture.</p><span class="num">Angular · Spring Boot · Django · PostgreSQL · GCP</span></li>
-            <li><h4>Eldosoft portal <small>Drupal</small></h4><p>Full portal (Eldosoft, Archadia…) with subscription and quote journeys connected through a REST API.</p><span class="num">Drupal 10 · PHP · Java · REST</span></li>
+            <li><details class="fold" open><summary><h4>Suite Arch'Assist <small>Archadia</small></h4></summary><p>Technical architecture and the ArchPilot and ArchStudio modules, Keycloak authentication, a business AI assistant with RAG over Kafka data, team leadership. Headless architecture with Spring Boot microservices and a Next.js front end split into micro-frontends.</p><span class="num">NestJS · Next.js · Vue.js · Spring Boot · Django · Kafka · RAG · Ollama · AWS</span></details></li>
+            <li><details class="fold" open><summary><h4>PCDS <small>Groupe VYV / MGEN</small></h4></summary><p>HR application for senior executives, from design to deployment on the group's internal technical platforms. Spring Boot microservices, Angular micro-frontends, headless architecture.</p><span class="num">Angular · Spring Boot · Django · PostgreSQL · GCP</span></details></li>
+            <li><details class="fold" open><summary><h4>Eldosoft portal <small>Drupal</small></h4></summary><p>Full portal (Eldosoft, Archadia…) with subscription and quote journeys connected through a REST API.</p><span class="num">Drupal 10 · PHP · Java · REST</span></details></li>
           </ul>
         </div>
       </li>
@@ -869,13 +879,13 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
           <h3>SAP Hybris Technical Expert and Frontend Tech Lead</h3>
           <p>Technical design, estimation, documentation, performance optimization and code review on B2C and B2B e-commerce platforms.</p>
           <ul class="missions">
-            <li><h4>ArcelorMittal <small>e-steel, B2B</small></h4><p>Frontend Tech Lead on the B2B e-commerce site: estimation, design, code and page-load optimization. Headless Next.js front end with micro-frontends, connected to SAP Commerce and Spring Boot microservices.</p><span class="num">Hybris Commerce · Next.js · Spring Boot · Java</span></li>
-            <li><h4>Airbus</h4><p>Migration of the platform from Hybris 1905 to 2005, user story breakdown, Backoffice customization.</p><span class="num">Hybris 1905 / 2005 · Spring · Java · React</span></li>
-            <li><h4>Nespresso</h4><p>High-volume online store, around 3,000 orders per hour in more than 88 countries.</p><span class="num">Hybris · Spring · JSP · JavaScript</span></li>
-            <li><h4>Chanel <small>Beauty &amp; Fragrance</small></h4><p>Multi-store B2C and B2B site: design, estimation, review of developers' code before merge.</p><span class="num">Hybris · Spring MVC · SASS · Node.js</span></li>
-            <li><h4>Viking Life-Saving Equipment <small>B2B</small></h4><p>B2B e-commerce solution, performance analysis and migration to SAP Commerce Cloud.</p><span class="num">Hybris · Java · Groovy · Commerce Cloud</span></li>
+            <li><details class="fold" open><summary><h4>ArcelorMittal <small>e-steel, B2B</small></h4></summary><p>Frontend Tech Lead on the B2B e-commerce site: estimation, design, code and page-load optimization. Headless Next.js front end with micro-frontends, connected to SAP Commerce and Spring Boot microservices.</p><span class="num">Hybris Commerce · Next.js · Spring Boot · Java</span></details></li>
+            <li><details class="fold" open><summary><h4>Airbus</h4></summary><p>Migration of the platform from Hybris 1905 to 2005, user story breakdown, Backoffice customization.</p><span class="num">Hybris 1905 / 2005 · Spring · Java · React</span></details></li>
+            <li><details class="fold" open><summary><h4>Nespresso</h4></summary><p>High-volume online store, around 3,000 orders per hour in more than 88 countries.</p><span class="num">Hybris · Spring · JSP · JavaScript</span></details></li>
+            <li><details class="fold" open><summary><h4>Chanel <small>Beauty &amp; Fragrance</small></h4></summary><p>Multi-store B2C and B2B site: design, estimation, review of developers' code before merge.</p><span class="num">Hybris · Spring MVC · SASS · Node.js</span></details></li>
+            <li><details class="fold" open><summary><h4>Viking Life-Saving Equipment <small>B2B</small></h4></summary><p>B2B e-commerce solution, performance analysis and migration to SAP Commerce Cloud.</p><span class="num">Hybris · Java · Groovy · Commerce Cloud</span></details></li>
           </ul>
-          <h4 class="sub">Other engagements</h4>
+          <details class="fold fold-more" open><summary><h4 class="sub">Other engagements</h4></summary>
           <ul class="minor">
             <li><b>VOO</b><span>B2C site of one of the leading telecom and internet operators in Belgium.</span></li>
             <li><b>Groupe SEB</b><span>Enhancements and maintenance of the WMF, Krups, Tefal, Rowenta, Calor, All-Clad and Lagostina sites.</span></li>
@@ -886,6 +896,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
             <li><b>RTE</b><span>Impact analysis for migrating the AOC application to microservices, estimation of GALION and NOVA.</span></li>
             <li><b>Maison Cailler</b><span>Nestlé group's online chocolate shop: design and new features.</span></li>
           </ul>
+          </details>
         </div>
       </li>
       <li id="debuts">
@@ -1081,6 +1092,11 @@ const paint = () => {
 };
 addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
 addEventListener('resize', paint); paint();
+// parcours: missions fold to one line on phones, stay open (and not foldable) on wider screens
+const foldSmall = matchMedia('(max-width:640px)'), folds = document.querySelectorAll('details.fold');
+const syncFolds = () => folds.forEach(d => { d.open = !foldSmall.matches; d.querySelector('summary').tabIndex = foldSmall.matches ? 0 : -1; });
+foldSmall.addEventListener('change', syncFolds); syncFolds();
+document.addEventListener('click', e => { if (!foldSmall.matches && e.target.closest('details.fold>summary')) e.preventDefault(); });
 const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
 document.querySelectorAll('.missions > li, .minor > li').forEach(li => { li.style.setProperty('--i', [...li.parentNode.children].indexOf(li)); if (reveal) reveal.observe(li); else li.classList.add('in'); });
 </script>

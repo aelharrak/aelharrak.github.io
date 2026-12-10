@@ -16,6 +16,7 @@
 
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Amine El Harrak — Tech Lead &middot; Architecte solutions full stack">
 <meta property="og:description" content="Amine El Harrak, Tech Lead full stack, 16 ans d'expérience : Next.js, Angular, Spring Boot, NestJS, Drupal, SAP Commerce et IA. Créateur d'OrbiSys et TermiX.">
 <meta property="og:url" content="https://aelharrak.github.io/">
@@ -269,16 +270,25 @@ h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.035em;font
 .more-missions summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
 .more-missions[open] summary::after{transform:translateY(1px) rotate(225deg)}
 .more-missions summary:hover{border-color:var(--fg3)}
-.more-missions::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
-.more-missions:not([open])::details-content{block-size:0}
+.more-missions::details-content,.fold::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.more-missions:not([open])::details-content,.fold:not([open])::details-content{block-size:0}
 @media (prefers-reduced-motion:no-preference){
-  .more-missions::details-content{transition:block-size .3s var(--ease),content-visibility,display;transition-behavior:allow-discrete}
+  .more-missions::details-content,.fold::details-content{transition:block-size .3s var(--ease),content-visibility,display;transition-behavior:allow-discrete}
 }
 .minor{list-style:none;padding:0;margin-top:12px;border-top:1px solid var(--line)}
 .minor li{display:grid;grid-template-columns:170px 1fr;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--fg2)}
 .minor b{color:var(--fg);font-weight:500}
 @media (max-width:600px){.minor li{grid-template-columns:1fr;gap:2px}}
 .missions .num{color:var(--fg3);font-size:12px}
+/* parcours on phones: one line per mission, details on demand; open (and not foldable) on wider screens */
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary>h4{margin:0}
+.fold>summary::after{content:"";flex:none;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ease);color:var(--fg3)}
+.fold[open]>summary::after{transform:translateY(1px) rotate(225deg)}
+.fold-more>summary>.sub{margin:24px 0 4px}
+@media (min-width:641px){.fold>summary{cursor:auto}.fold>summary::after{display:none}}
+@media (max-width:640px){.fold>summary{cursor:pointer;min-height:24px}.missions .fold>summary{margin:-16px -18px;padding:16px 18px}.missions .fold[open]>summary{margin-bottom:0;padding-bottom:4px}}
 
 /* education */
 .edu{margin-top:72px}
@@ -722,7 +732,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
         <a class="btn" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-in"/></svg>LinkedIn</a>
         <a class="btn" href="https://github.com/aelharrak" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
       </div>
-      <p class="alt">ou par email : <a href="mailto:amine.elharrak@gmail.com">amine.elharrak@gmail.com</a></p>
+      <p class="alt">ou par email : <a href="mailto:amine.elharrak@gmail.com">amine.elharrak@gmail.com</a></p>
     </div>
   </div>
 </nav>
@@ -735,7 +745,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   <div class="hero-copy">
     <p class="kicker">Tech Lead &middot; Architecte solutions full stack</p>
     <h1><em>Amine</em><br> El Harrak<i class="dot">.</i></h1>
-    <p class="lead">Fort de <strong>16 ans d'expérience</strong>, je suis <strong>Tech Lead chez Eldosoft depuis 2021</strong>. Je conçois l'architecture et pilote le développement d'applications métier, des choix techniques jusqu'à la mise en production, avec un cap clair : des solutions robustes, performantes et évolutives.</p>
+    <p class="lead">Fort de <strong>16 ans d'expérience</strong>, je suis <strong>Tech Lead chez Eldosoft depuis 2021</strong>. Je conçois l'architecture et pilote le développement d'applications métier, des choix techniques jusqu'à la mise en production, avec un cap clair : des solutions robustes, performantes et évolutives.</p>
     <div class="intro">
       <p>Au quotidien, j'interviens sur <strong>Next.js, Angular, Spring Boot, NestJS et Drupal</strong>, en conjuguant vision d'architecture et pragmatisme.</p>
       <p>Auparavant chez <strong>SQLI</strong>, j'ai conçu et fait évoluer des plateformes e-commerce B2B et B2C pour des groupes internationaux (Chanel, Nespresso, Airbus, ArcelorMittal), dans des environnements à forte exigence.</p>
@@ -745,7 +755,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
       <a class="btn primary" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>Me contacter sur LinkedIn</a>
       <a class="btn" href="#projets">Voir les projets<svg class="icon"><use href="#i-down"/></svg></a>
     </div>
-    <p class="alt">ou par email : <a href="mailto:amine.elharrak@gmail.com">amine.elharrak@gmail.com</a></p>
+    <p class="alt">ou par email : <a href="mailto:amine.elharrak@gmail.com">amine.elharrak@gmail.com</a></p>
   </div>
   <video class="hero-img" muted loop playsinline preload="none" poster="assets/hero/hero-loop-poster.webp" width="1248" height="704" aria-hidden="true"><source src="assets/hero/hero-loop.webm" type="video/webm"><source src="assets/hero/hero-loop.mp4" type="video/mp4"></video>
 </div>
@@ -775,9 +785,9 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
         <p class="tagline">Votre Linux, sous contrôle.</p>
         <p class="pdesc">Surveiller, diagnostiquer et entretenir son système depuis une seule fenêtre, sans terminal. Tout reste en local.</p>
         <ul class="feats">
-          <li><b>Temps réel</b> : CPU, mémoire, disque et réseau, avec seuils d'alerte</li>
-          <li><b><span class="count" data-to="77">77</span> écrans</b> : logiciels, démarrage, sécurité, matériel, sauvegarde</li>
-          <li><b>Sûr par conception</b> : aucun shell, Polkit, <span class="count" data-to="347">347</span> tests automatisés</li>
+          <li><b>Temps réel</b> : CPU, mémoire, disque et réseau, avec seuils d'alerte</li>
+          <li><b><span class="count" data-to="77">77</span> écrans</b> : logiciels, démarrage, sécurité, matériel, sauvegarde</li>
+          <li><b>Sûr par conception</b> : aucun shell, Polkit, <span class="count" data-to="347">347</span> tests automatisés</li>
         </ul>
         <ul class="stack"><li>Rust</li><li>Wayland / X11</li><li>Polkit</li><li>deb · rpm · AUR · apk</li></ul>
         <a class="btn" href="https://aelharrak.github.io/orbisys/" target="_blank" rel="noopener">Découvrir OrbiSys<svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -811,11 +821,11 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   <div class="wrap">
     <div class="head">
       <h2>Du code à l'architecture</h2>
-      <p>Tech Lead full stack : architecture, développement, déploiement et encadrement d'équipe.</p>
+      <p>Tech Lead full stack : architecture, développement, déploiement et encadrement d'équipe.</p>
     </div>
     <div class="about">
-      <p>Je conçois des applications métier de l'architecture jusqu'au déploiement, avec une double expertise <strong>e&#8209;commerce</strong> et <strong>assurance</strong>. Je développe en <strong>Next.js, Angular, Spring Boot, NestJS</strong>, en microservices et micro-frontends, et j'intègre l'<strong>IA générative</strong> quand elle sert le projet : RAG, assistants métier, agents et serveurs MCP.</p>
-      <p>Chez <strong>SQLI</strong>, j'ai été expert technique <strong>SAP Commerce (Hybris)</strong> et Tech Lead Frontend sur des plateformes B2C et B2B : Chanel, Nespresso, Airbus, ArcelorMittal. J'encadre aujourd'hui des équipes : revue de code, bonnes pratiques, mentorat, et coordination avec le fonctionnel, la sécurité et l'infrastructure.</p>
+      <p>Je conçois des applications métier de l'architecture jusqu'au déploiement, avec une double expertise <strong>e&#8209;commerce</strong> et <strong>assurance</strong>. Je développe en <strong>Next.js, Angular, Spring Boot, NestJS</strong>, en microservices et micro-frontends, et j'intègre l'<strong>IA générative</strong> quand elle sert le projet : RAG, assistants métier, agents et serveurs MCP.</p>
+      <p>Chez <strong>SQLI</strong>, j'ai été expert technique <strong>SAP Commerce (Hybris)</strong> et Tech Lead Frontend sur des plateformes B2C et B2B : Chanel, Nespresso, Airbus, ArcelorMittal. J'encadre aujourd'hui des équipes : revue de code, bonnes pratiques, mentorat, et coordination avec le fonctionnel, la sécurité et l'infrastructure.</p>
       <p>En parallèle, je crée des <strong>logiciels Linux natifs en Rust</strong> et je publie ma veille sur les API, Java, le CSS moderne et les agents IA.</p>
     </div>
     <div class="skills">
@@ -857,9 +867,9 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
         <div>
           <h3>Tech Lead / Développeur Full Stack</h3>
           <ul class="missions">
-            <li><h4>Suite Arch'Assist <small>Archadia</small></h4><p>Architecture technique et modules ArchPilot et ArchStudio, authentification Keycloak, assistant IA métier avec RAG sur des données Kafka, encadrement de l'équipe. Architecture headless en microservices Spring Boot et front Next.js découpé en micro-frontends.</p><span class="num">NestJS · Next.js · Vue.js · Spring Boot · Django · Kafka · RAG · Ollama · AWS</span></li>
-            <li><h4>PCDS <small>Groupe VYV / MGEN</small></h4><p>Application RH pour les cadres dirigeants, de la conception au déploiement sur les plateformes techniques internes du groupe. Microservices Spring Boot, front Angular en micro-frontends, architecture headless.</p><span class="num">Angular · Spring Boot · Django · PostgreSQL · GCP</span></li>
-            <li><h4>Portail Eldosoft <small>Drupal</small></h4><p>Portail complet (Eldosoft, Archadia…) et parcours de souscription et de devis connectés par API REST.</p><span class="num">Drupal 10 · PHP · Java · REST</span></li>
+            <li><details class="fold" open><summary><h4>Suite Arch'Assist <small>Archadia</small></h4></summary><p>Architecture technique et modules ArchPilot et ArchStudio, authentification Keycloak, assistant IA métier avec RAG sur des données Kafka, encadrement de l'équipe. Architecture headless en microservices Spring Boot et front Next.js découpé en micro-frontends.</p><span class="num">NestJS · Next.js · Vue.js · Spring Boot · Django · Kafka · RAG · Ollama · AWS</span></details></li>
+            <li><details class="fold" open><summary><h4>PCDS <small>Groupe VYV / MGEN</small></h4></summary><p>Application RH pour les cadres dirigeants, de la conception au déploiement sur les plateformes techniques internes du groupe. Microservices Spring Boot, front Angular en micro-frontends, architecture headless.</p><span class="num">Angular · Spring Boot · Django · PostgreSQL · GCP</span></details></li>
+            <li><details class="fold" open><summary><h4>Portail Eldosoft <small>Drupal</small></h4></summary><p>Portail complet (Eldosoft, Archadia…) et parcours de souscription et de devis connectés par API REST.</p><span class="num">Drupal 10 · PHP · Java · REST</span></details></li>
           </ul>
         </div>
       </li>
@@ -869,57 +879,58 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
           <h3>Expert technique SAP Hybris et Tech Lead Frontend</h3>
           <p>Conception technique, chiffrage, documentation, optimisation des performances et revue de code sur des plateformes e-commerce B2C et B2B.</p>
           <ul class="missions">
-            <li><h4>ArcelorMittal <small>e-steel, B2B</small></h4><p>Tech Lead Frontend sur le site e-commerce B2B : chiffrage, conception, optimisation du code et du chargement des pages. Front headless en Next.js et micro-frontends, branché sur SAP Commerce et des microservices Spring Boot.</p><span class="num">Hybris Commerce · Next.js · Spring Boot · Java</span></li>
-            <li><h4>Airbus</h4><p>Migration de la plateforme Hybris 1905 vers 2005, découpage des user stories, personnalisation du Backoffice.</p><span class="num">Hybris 1905 / 2005 · Spring · Java · React</span></li>
-            <li><h4>Nespresso</h4><p>Site de vente en ligne à forte volumétrie, environ 3 000 commandes par heure dans plus de 88 pays.</p><span class="num">Hybris · Spring · JSP · JavaScript</span></li>
-            <li><h4>Chanel <small>Beauté &amp; Parfums</small></h4><p>Site multi-stores B2C et B2B : conception, chiffrage, revue du code des développeurs avant merge.</p><span class="num">Hybris · Spring MVC · SASS · Node.js</span></li>
-            <li><h4>Viking Life-Saving Equipment <small>B2B</small></h4><p>Solution e-commerce B2B, analyse des performances et migration vers SAP Commerce Cloud.</p><span class="num">Hybris · Java · Groovy · Commerce Cloud</span></li>
+            <li><details class="fold" open><summary><h4>ArcelorMittal <small>e-steel, B2B</small></h4></summary><p>Tech Lead Frontend sur le site e-commerce B2B : chiffrage, conception, optimisation du code et du chargement des pages. Front headless en Next.js et micro-frontends, branché sur SAP Commerce et des microservices Spring Boot.</p><span class="num">Hybris Commerce · Next.js · Spring Boot · Java</span></details></li>
+            <li><details class="fold" open><summary><h4>Airbus</h4></summary><p>Migration de la plateforme Hybris 1905 vers 2005, découpage des user stories, personnalisation du Backoffice.</p><span class="num">Hybris 1905 / 2005 · Spring · Java · React</span></details></li>
+            <li><details class="fold" open><summary><h4>Nespresso</h4></summary><p>Site de vente en ligne à forte volumétrie, environ 3 000 commandes par heure dans plus de 88 pays.</p><span class="num">Hybris · Spring · JSP · JavaScript</span></details></li>
+            <li><details class="fold" open><summary><h4>Chanel <small>Beauté &amp; Parfums</small></h4></summary><p>Site multi-stores B2C et B2B : conception, chiffrage, revue du code des développeurs avant merge.</p><span class="num">Hybris · Spring MVC · SASS · Node.js</span></details></li>
+            <li><details class="fold" open><summary><h4>Viking Life-Saving Equipment <small>B2B</small></h4></summary><p>Solution e-commerce B2B, analyse des performances et migration vers SAP Commerce Cloud.</p><span class="num">Hybris · Java · Groovy · Commerce Cloud</span></details></li>
           </ul>
-          <h4 class="sub">Autres missions</h4>
+          <details class="fold fold-more" open><summary><h4 class="sub">Autres missions</h4></summary>
           <ul class="minor">
             <li><b>VOO</b><span>Site B2C de l'un des principaux opérateurs télécom et internet en Belgique.</span></li>
             <li><b>Groupe SEB</b><span>Évolutions et maintenance des sites WMF, Krups, Tefal, Rowenta, Calor, All-Clad et Lagostina.</span></li>
-            <li><b>BYK Instruments</b><span>Site B2B BYK Additives &amp; Instruments : nouvelles fonctionnalités, refactoring, chargement des pages.</span></li>
+            <li><b>BYK Instruments</b><span>Site B2B BYK Additives &amp; Instruments : nouvelles fonctionnalités, refactoring, chargement des pages.</span></li>
             <li><b>SBA</b><span>Migration Hybris 1905 vers 2005 et personnalisation du Backoffice.</span></li>
             <li><b>Ingenico</b><span>Migration de l'extension de paiement vers la norme de sécurité 3-D Secure v2, avec la documentation technique.</span></li>
-            <li><b>ForFarmers</b><span>Site B2B : inscription, connexion et emailing.</span></li>
+            <li><b>ForFarmers</b><span>Site B2B : inscription, connexion et emailing.</span></li>
             <li><b>RTE</b><span>Analyse d'impact de la migration de l'application AOC vers des microservices, chiffrage de GALION et NOVA.</span></li>
-            <li><b>Maison Cailler</b><span>Boutique en ligne de chocolat du groupe Nestlé : conception et nouvelles fonctionnalités.</span></li>
+            <li><b>Maison Cailler</b><span>Boutique en ligne de chocolat du groupe Nestlé : conception et nouvelles fonctionnalités.</span></li>
           </ul>
+          </details>
         </div>
       </li>
       <li id="debuts">
         <div class="when"><b>Débuts</b><span class="num">2007 – 2012</span></div>
         <div>
           <h3>Développeur web, Java / JEE et PHP</h3>
-          <p>Netgroup, OWEB, Sofrecom (Orange) et Pyxicom : sites e-commerce, applications pour Orange et intégration web, au Maroc.</p>
+          <p>Netgroup, OWEB, Sofrecom (Orange) et Pyxicom : sites e-commerce, applications pour Orange et intégration web, au Maroc.</p>
           <details class="more-missions">
             <summary>Voir les 15 missions</summary>
             <h4 class="sub">Netgroup <span class="num"><time datetime="2011-12/2012-01">Déc. 2011 – janv. 2012</time></span> · Concepteur réalisateur PHP</h4>
             <ul class="minor">
-            <li><b>Wafa Assurance</b><span>Site institutionnel sous Joomla : modules de simulation, devis en ligne, recherche d'agence, galerie média.</span></li>
+            <li><b>Wafa Assurance</b><span>Site institutionnel sous Joomla : modules de simulation, devis en ligne, recherche d'agence, galerie média.</span></li>
             <li><b>Texto</b><span>Boutique e-commerce PrestaShop d'une marque française de chaussures et accessoires.</span></li>
-            <li><b>123envoiture.com</b><span>Première plateforme de covoiturage en France, plus de 400 000 membres : architecture du nouveau framework, audit et optimisation des performances.</span></li>
+            <li><b>123envoiture.com</b><span>Première plateforme de covoiturage en France, plus de 400 000 membres : architecture du nouveau framework, audit et optimisation des performances.</span></li>
             </ul>
             <h4 class="sub">OWEB <span class="num"><time datetime="2010-10/2010-12">Oct. – déc. 2010</time></span> · Développeur full stack</h4>
             <ul class="minor">
             <li><b>Agri-Dev</b><span>Site e-commerce multilingue de matériel d'élevage, d'équitation et vétérinaire (PrestaShop).</span></li>
-            <li><b>Prodim-Maroc</b><span>Site e-commerce de produits d'hygiène : conception UX/UI, intégration et développement.</span></li>
-            <li><b>Groupe Ettolba</b><span>Cinq sites multilingues : Ettolmy, Univers Plancher, Bati Alu, La Polyvalence Industrielle et Tolba Verre.</span></li>
+            <li><b>Prodim-Maroc</b><span>Site e-commerce de produits d'hygiène : conception UX/UI, intégration et développement.</span></li>
+            <li><b>Groupe Ettolba</b><span>Cinq sites multilingues : Ettolmy, Univers Plancher, Bati Alu, La Polyvalence Industrielle et Tolba Verre.</span></li>
             </ul>
             <h4 class="sub">Sofrecom (Orange) <span class="num"><time datetime="2009-10/2010-10">Oct. 2009 – oct. 2010</time></span> · Concepteur Java / JEE et PHP</h4>
             <ul class="minor">
             <li><b>Chronos</b><span>Référencement des documents électroniques pour la rationalisation du parc matériel d'Orange (CodeIgniter, LDAP).</span></li>
-            <li><b>Unisimlock</b><span>Suivi des demandes de désimlockage des clients Orange via les web services Apple et Nokia : audit et évolutions.</span></li>
+            <li><b>Unisimlock</b><span>Suivi des demandes de désimlockage des clients Orange via les web services Apple et Nokia : audit et évolutions.</span></li>
             <li><b>Areanet</b><span>Maintenance du système de facturation d'Orange (Java / JEE, SOAP, Oracle).</span></li>
             <li><b>Imago</b><span>Intranet de gestion de projets sous Symfony.</span></li>
             <li><b>Portail RH Sofrecom</b><span>Module de gestion des congés (Struts 2, Hibernate).</span></li>
             </ul>
             <h4 class="sub">Pyxicom <span class="num"><time datetime="2007-06/2008-06">Juin 2007 – juin 2008</time></span> · Développeur front-end &amp; PHP</h4>
             <ul class="minor">
-            <li><b>IRD</b><span>Institut de recherche pour le développement : maintenance front et back du site (SPIP), intégration W3C.</span></li>
-            <li><b>Télécontact</b><span>Pages Jaunes du Maroc : découpage et intégration XHTML, CSS et JavaScript.</span></li>
-            <li><b>Bilconsulting</b><span>Site d'un cabinet de recrutement : conception, intégration W3C, animations Flash.</span></li>
+            <li><b>IRD</b><span>Institut de recherche pour le développement : maintenance front et back du site (SPIP), intégration W3C.</span></li>
+            <li><b>Télécontact</b><span>Pages Jaunes du Maroc : découpage et intégration XHTML, CSS et JavaScript.</span></li>
+            <li><b>Bilconsulting</b><span>Site d'un cabinet de recrutement : conception, intégration W3C, animations Flash.</span></li>
             <li><b>Festival de Casablanca</b><span>Découpage et intégration du site.</span></li>
             </ul>
           </details>
@@ -946,11 +957,11 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
     </div>
     <ul class="posts">
       <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">API</span><h3>Les 4 piliers d'une API moderne</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Java</span><h3>JDK 25 : une révolution pour les développeurs Java</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Spring</span><h3>Spring Boot 4.0 : ce qui change vraiment</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">CSS</span><h3>L'évolution du CSS : la fonction if()</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">IA</span><h3>Les agents IA : révolutionner le monde professionnel en 2026</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Tests</span><h3>Vitest : un framework de test rapide et puissant</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Java</span><h3>JDK 25 : une révolution pour les développeurs Java</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Spring</span><h3>Spring Boot 4.0 : ce qui change vraiment</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">CSS</span><h3>L'évolution du CSS : la fonction if()</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">IA</span><h3>Les agents IA : révolutionner le monde professionnel en 2026</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Tests</span><h3>Vitest : un framework de test rapide et puissant</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     </ul>
     <a class="btn more" href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener">Voir ma veille sur LinkedIn<svg class="icon"><use href="#i-arrow"/></svg></a>
   </div>
@@ -963,10 +974,10 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
       <p>Quatre façons de travailler ensemble, en mission comme en poste.</p>
     </div>
     <ul class="offers">
-      <li><h3>Architecture et développement full stack</h3><p>Applications métier conçues de l'architecture au déploiement : microservices, micro-frontends, headless, avec Next.js, Angular, Spring Boot et NestJS.</p><p class="proof">E-commerce et assurance · Suite Arch'Assist, PCDS</p></li>
-      <li><h3>Tech Lead et encadrement</h3><p>Pilotage technique d'équipe : revue de code, bonnes pratiques, mentorat, coordination avec le fonctionnel, la sécurité et l'infrastructure.</p><p class="proof">Tech Lead chez Eldosoft depuis 2021</p></li>
+      <li><h3>Architecture et développement full stack</h3><p>Applications métier conçues de l'architecture au déploiement : microservices, micro-frontends, headless, avec Next.js, Angular, Spring Boot et NestJS.</p><p class="proof">E-commerce et assurance · Suite Arch'Assist, PCDS</p></li>
+      <li><h3>Tech Lead et encadrement</h3><p>Pilotage technique d'équipe : revue de code, bonnes pratiques, mentorat, coordination avec le fonctionnel, la sécurité et l'infrastructure.</p><p class="proof">Tech Lead chez Eldosoft depuis 2021</p></li>
       <li><h3>Plateformes e-commerce B2B et B2C</h3><p>Conception et évolution de plateformes SAP Commerce (Hybris) et de fronts headless, dans des environnements à forte exigence.</p><p class="proof">Chanel · Nespresso · Airbus · ArcelorMittal</p></li>
-      <li><h3>IA générative appliquée</h3><p>Intégration de l'IA quand elle sert le projet : RAG, assistants métier, agents et serveurs MCP.</p><p class="proof">LLM · embeddings · bases vectorielles · Ollama</p></li>
+      <li><h3>IA générative appliquée</h3><p>Intégration de l'IA quand elle sert le projet : RAG, assistants métier, agents et serveurs MCP.</p><p class="proof">LLM · embeddings · bases vectorielles · Ollama</p></li>
     </ul>
   </div>
 </section>
@@ -974,7 +985,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
 <section id="contact" class="wrap">
   <div class="cta">
     <video class="cta-video" muted loop playsinline preload="none" poster="assets/hero/contact-loop-poster.webp" width="520" height="524" aria-hidden="true"><source src="assets/hero/contact-loop.mp4" type="video/mp4"></video>
-    <h2>Un projet, une mission, un poste ?</h2>
+    <h2>Un projet, une mission, un poste ?</h2>
     <p>Je suis joignable sur LinkedIn ou par email. Le code d'OrbiSys et de TermiX est sur GitHub, et ma veille sur LinkedIn.</p>
     <address class="btns">
       <a class="btn primary" href="https://www.linkedin.com/in/amine-el-harrak/" target="_blank" rel="noopener"><svg class="icon"><use href="#i-in"/></svg>LinkedIn</a>
@@ -1081,6 +1092,11 @@ const paint = () => {
 };
 addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
 addEventListener('resize', paint); paint();
+// parcours: missions fold to one line on phones, stay open (and not foldable) on wider screens
+const foldSmall = matchMedia('(max-width:640px)'), folds = document.querySelectorAll('details.fold');
+const syncFolds = () => folds.forEach(d => { d.open = !foldSmall.matches; d.querySelector('summary').tabIndex = foldSmall.matches ? 0 : -1; });
+foldSmall.addEventListener('change', syncFolds); syncFolds();
+document.addEventListener('click', e => { if (!foldSmall.matches && e.target.closest('details.fold>summary')) e.preventDefault(); });
 const reveal = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
 document.querySelectorAll('.missions > li, .minor > li').forEach(li => { li.style.setProperty('--i', [...li.parentNode.children].indexOf(li)); if (reveal) reveal.observe(li); else li.classList.add('in'); });
 </script>
