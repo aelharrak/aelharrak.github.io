@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amine El Harrak — Tech Lead &middot; Full Stack Solutions Architect</title>
+<title>Amine El Harrak — Tech Lead &middot; Full Stack Solutions Architect &middot; Generative AI</title>
 <meta name="description" content="Amine El Harrak, full stack Tech Lead with 16 years of experience: Next.js, Angular, Spring Boot, NestJS, Drupal, SAP Commerce and AI. Creator of OrbiSys and TermiX.">
 <meta name="theme-color" content="#0E0E0E">
 <meta name="color-scheme" content="light dark">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:title" content="Amine El Harrak — Tech Lead &middot; Full Stack Solutions Architect">
+<meta property="og:title" content="Amine El Harrak — Tech Lead &middot; Full Stack Solutions Architect &middot; Generative AI">
 <meta property="og:description" content="Amine El Harrak, full stack Tech Lead with 16 years of experience: Next.js, Angular, Spring Boot, NestJS, Drupal, SAP Commerce and AI. Creator of OrbiSys and TermiX.">
 <meta property="og:url" content="https://aelharrak.github.io/en.html">
 <meta property="og:image" content="https://aelharrak.github.io/og.png">
@@ -516,12 +516,14 @@ h2{font-size:clamp(38px,5.4vw,64px);line-height:1;letter-spacing:-.03em;font-wei
 .core li:last-child b{color:var(--accent)}
 .core li:last-child span{color:var(--fg2)}
 /* offers: what I can do for a client or an employer, right before the contact block */
-.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:offer}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:offer}
 .offers li{display:flex;flex-direction:column;gap:12px;padding:26px 24px 24px;border:1px solid var(--line);border-radius:18px;background:var(--elev);counter-increment:offer}
 .offers li::before{content:counter(offer,decimal-leading-zero);font:400 12px var(--mono);color:var(--accent)}
 .offers h3{margin:0;font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
 .offers p{margin:0;font-size:15px;line-height:1.6;color:var(--fg2)}
 .offers .proof{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font:400 12px/1.6 var(--mono);color:var(--fg2)}
+/* 5 cards: on 2-column tablets the last one spans the row instead of sitting alone */
+@media (min-width:641px) and (max-width:900px){.offers li:last-child{grid-column:1/-1}}
 .ledger{counter-reset:led}
 .ledger div{counter-increment:led}
 .ledger dt{font:400 12px/1.8 var(--mono);color:var(--fg2)}
@@ -745,7 +747,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   <div class="wrap">
     <div class="hero-grid">
   <div class="hero-copy">
-    <p class="kicker">Tech Lead &middot; Full Stack Solutions Architect</p>
+    <p class="kicker">Tech Lead &middot; Full&nbsp;Stack Solutions&nbsp;Architect &middot; Generative&nbsp;AI</p>
     <h1><em>Amine</em><br> El Harrak<i class="dot">.</i></h1>
     <p class="lead">With <strong>16 years of experience</strong>, I am <strong>Tech Lead at Eldosoft since 2021</strong>. I design the architecture and lead the development of business applications, from technical choices through to production, with a clear goal: robust, high-performing and scalable solutions.</p>
     <div class="intro">
@@ -973,11 +975,12 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   <div class="wrap">
     <div class="head">
       <h2>How I can help</h2>
-      <p>Four ways to work together, on a mission or in a permanent role.</p>
+      <p>Five ways to work together, on a mission or in a permanent role.</p>
     </div>
     <ul class="offers">
       <li><h3>Full stack architecture and development</h3><p>Business applications designed from architecture to deployment: microservices, micro-frontends, headless, with Next.js, Angular, Spring Boot and NestJS.</p><p class="proof">E-commerce and insurance · Arch'Assist suite, PCDS</p></li>
       <li><h3>Tech Lead and team leadership</h3><p>Technical team leadership: code review, best practices, mentoring, coordination with business, security and infrastructure teams.</p><p class="proof">Tech Lead at Eldosoft since 2021</p></li>
+      <li><h3>Audit and optimisation</h3><p>Performance audit and optimisation, code and architecture review, impact analysis ahead of a migration.</p><p class="proof">Viking · RTE · 123envoiture</p></li>
       <li><h3>B2B and B2C e-commerce platforms</h3><p>Design and evolution of SAP Commerce (Hybris) platforms and headless front-ends, in highly demanding environments.</p><p class="proof">Chanel · Nespresso · Airbus · ArcelorMittal</p></li>
       <li><h3>Applied generative AI</h3><p>AI integrated where it serves the project: RAG, business assistants, agents and MCP servers.</p><p class="proof">LLM · embeddings · vector databases · Ollama</p></li>
     </ul>
