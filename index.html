@@ -503,6 +503,13 @@ h2{font-size:clamp(38px,5.4vw,64px);line-height:1;letter-spacing:-.03em;font-wei
 .core span{font-size:13px}
 .core li:last-child b{color:var(--accent)}
 .core li:last-child span{color:var(--fg2)}
+/* offers: what I can do for a client or an employer, right before the contact block */
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;list-style:none;margin:0;padding:0;counter-reset:offer}
+.offers li{display:flex;flex-direction:column;gap:12px;padding:26px 24px 24px;border:1px solid var(--line);border-radius:18px;background:var(--elev);counter-increment:offer}
+.offers li::before{content:counter(offer,decimal-leading-zero);font:400 12px var(--mono);color:var(--accent)}
+.offers h3{margin:0;font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+.offers p{margin:0;font-size:15px;line-height:1.6;color:var(--fg2)}
+.offers .proof{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font:400 12px/1.6 var(--mono);color:var(--fg2)}
 .ledger{counter-reset:led}
 .ledger div{counter-increment:led}
 .ledger dt{font:400 12px/1.8 var(--mono);color:var(--fg2)}
@@ -537,7 +544,7 @@ h2{font-size:clamp(38px,5.4vw,64px);line-height:1;letter-spacing:-.03em;font-wei
 .cta{position:relative;isolation:isolate}
 .cta-video{position:absolute;z-index:-1;pointer-events:none;top:50%;right:max(0px,calc((100% - 1120px) / 2));width:min(42vw,520px);height:auto;aspect-ratio:520/524;transform:translateY(-50%);mix-blend-mode:multiply} /* white bg takes the green */
 @media (max-width:900px){.cta-video{top:24px;right:-12%;width:78vw;transform:none;opacity:.35}}
-.cta::before{content:"/05 — La suite, ensemble";display:block;margin-bottom:28px;font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cta::before{content:"/06 — La suite, ensemble";display:block;margin-bottom:28px;font:400 12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .cta h2{max-width:13ch;font-size:clamp(42px,7.4vw,96px);font-weight:500}
 .cta p{color:color-mix(in srgb,var(--cta-fg) 80%,transparent);max-width:52ch}
 .cta .btn{color:var(--cta-fg);border-color:color-mix(in srgb,var(--cta-fg) 45%,transparent)}
@@ -643,7 +650,7 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
   .hero-img{animation:hero-in 1.6s var(--ease) both}
   @supports (animation-timeline:view()){
     .hero,.project,.stage,.cta{overflow:clip} /* hidden would make them scroll containers and freeze the timelines */
-    .head,.about>*,.core>li,.ledger>div,.project .info,.posts>li,.cta h2,.cta p,.cta .btns{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+    .head,.about>*,.core>li,.offers>li,.ledger>div,.project .info,.posts>li,.cta h2,.cta p,.cta .btns{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
     .shot,.cta-video{animation:drift linear both;animation-timeline:view();animation-range:cover}
     @media (min-width:901px){
       .hero-img{animation:hero-in 1.6s var(--ease) both,sink linear both;animation-timeline:auto,scroll();animation-range:normal,0 100vh}
@@ -946,6 +953,21 @@ footer{font:400 12px var(--mono);letter-spacing:.04em}
       <li><a href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener"><span class="topic">Tests</span><h3>Vitest : un framework de test rapide et puissant</h3><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
     </ul>
     <a class="btn more" href="https://www.linkedin.com/in/amine-el-harrak/recent-activity/all/" target="_blank" rel="noopener">Voir ma veille sur LinkedIn<svg class="icon"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+
+<section id="offre">
+  <div class="wrap">
+    <div class="head">
+      <h2>Comment je peux vous aider</h2>
+      <p>Quatre façons de travailler ensemble, en mission comme en poste.</p>
+    </div>
+    <ul class="offers">
+      <li><h3>Architecture et développement full stack</h3><p>Applications métier conçues de l'architecture au déploiement : microservices, micro-frontends, headless, avec Next.js, Angular, Spring Boot et NestJS.</p><p class="proof">E-commerce et assurance · Suite Arch'Assist, PCDS</p></li>
+      <li><h3>Tech Lead et encadrement</h3><p>Pilotage technique d'équipe : revue de code, bonnes pratiques, mentorat, coordination avec le fonctionnel, la sécurité et l'infrastructure.</p><p class="proof">Tech Lead chez Eldosoft depuis 2021</p></li>
+      <li><h3>Plateformes e-commerce B2B et B2C</h3><p>Conception et évolution de plateformes SAP Commerce (Hybris) et de fronts headless, dans des environnements à forte exigence.</p><p class="proof">Chanel · Nespresso · Airbus · ArcelorMittal</p></li>
+      <li><h3>IA générative appliquée</h3><p>Intégration de l'IA quand elle sert le projet : RAG, assistants métier, agents et serveurs MCP.</p><p class="proof">LLM · embeddings · bases vectorielles · Ollama</p></li>
+    </ul>
   </div>
 </section>
 

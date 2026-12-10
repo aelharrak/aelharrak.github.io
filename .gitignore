@@ -18,3 +18,6 @@
 # Hero images no longer used by any page
 assets/hero/engineer-sculpture*.webp
 assets/hero/sculpture-reseau*.webp
+
+# Private notes (competitor research): never published
+research/
